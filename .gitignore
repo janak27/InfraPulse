@@ -1,0 +1,11 @@
+venv/
+
+__pycache__/
+
+*.pyc
+
+network.log
+
+reports/
+
+.DS_Store

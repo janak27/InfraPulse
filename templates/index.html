@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InfraPulse Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="min-h-screen bg-slate-100">
+
+<div class="max-w-4xl mx-auto px-6 py-10">
+
+    <!-- Header -->
+
+    <div class="text-center mb-10">
+
+        <h1 class="text-5xl font-bold text-slate-800">
+
+            ⚡ InfraPulse
+
+        </h1>
+
+        <p class="mt-3 text-lg text-slate-500">
+
+            Network Monitoring & Diagnostic Dashboard
+
+        </p>
+
+    </div>
+
+    <!-- Search Card -->
+
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+
+        <form method="POST"
+
+              class="flex flex-col md:flex-row gap-4">
+
+            <input
+
+                type="text"
+
+                name="host"
+
+                value="{{ host }}"
+
+                placeholder="github.com"
+
+                required
+
+                class="flex-1 border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+
+            >
+
+            <button
+
+                type="submit"
+
+                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg transition"
+
+            >
+
+                Run Diagnostics
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if result %}
+
+    <!-- Results -->
+
+    <div class="bg-white rounded-xl shadow-lg p-8">
+
+        <div class="flex items-center justify-between mb-6">
+
+            <h2 class="text-2xl font-bold text-slate-800">
+
+                Diagnostic Results
+
+            </h2>
+
+            <span class="bg-slate-100 text-slate-700 px-4 py-2 rounded-full text-sm">
+
+                {{ result.host }}
+
+            </span>
+
+        </div>
+
+        {% if timestamp %}
+
+        <p class="text-sm text-slate-500 mb-6">
+
+            Last Scan: {{ timestamp }}
+
+        </p>
+
+        {% endif %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- DNS -->
+
+            <div class="border rounded-lg p-4">
+
+                <p class="text-sm text-slate-500">
+
+                    🌐 DNS
+
+                </p>
+
+                <p class="font-semibold break-words">
+
+                    {{ result.dns }}
+
+                </p>
+
+            </div>
+
+            <!-- Ping -->
+
+            <div class="border rounded-lg p-4">
+
+                <p class="text-sm text-slate-500">
+
+                    📡 Ping
+
+                </p>
+
+                {% if result.ping == "Reachable" %}
+
+                <span class="inline-block bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">
+
+                    Reachable
+
+                </span>
+
+                {% else %}
+
+                <span class="inline-block bg-red-100 text-red-700 px-3 py-1 rounded-full font-semibold">
+
+                    Unreachable
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Health -->
+
+            <div class="border rounded-lg p-4">
+
+                <p class="text-sm text-slate-500">
+
+                    ❤️ Health Status
+
+                </p>
+
+                {% if result.health.status == 200 %}
+
+                <span class="inline-block bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">
+
+                    200 OK
+
+                </span>
+
+                {% else %}
+
+                <span class="inline-block bg-red-100 text-red-700 px-3 py-1 rounded-full font-semibold">
+
+                    {{ result.health.status }}
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Response Time -->
+
+            {% if result.health.response_time_ms %}
+
+            <div class="border rounded-lg p-4">
+
+                <p class="text-sm text-slate-500">
+
+                    ⚡ Response Time
+
+                </p>
+
+                <p class="font-semibold">
+
+                    {{ result.health.response_time_ms }} ms
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Error -->
+
+        {% if result.health.error %}
+
+        <div class="mt-6 bg-red-50 border border-red-200 rounded-lg p-4">
+
+            <p class="font-semibold text-red-700">
+
+                Error
+
+            </p>
+
+            <p class="text-red-600">
+
+                {{ result.health.error }}
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Open Ports -->
+
+        <div class="mt-8">
+
+            <h3 class="text-xl font-semibold mb-4">
+
+                🔓 Open Ports
+
+            </h3>
+
+            <div class="flex flex-wrap gap-3">
+
+                {% for port in result.open_ports %}
+
+                <span
+
+                    class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-medium"
+
+                >
+
+                    {{ port }}
+
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Footer -->
+
+    <footer class="mt-10 text-center text-sm text-slate-500">
+
+        Built with Python • Flask • Tailwind CSS
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
