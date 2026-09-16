@@ -2,7 +2,6 @@
 
 InfraPulse is a Python-based network monitoring and diagnostic toolkit that automates common infrastructure troubleshooting tasks through a command-line interface and a Flask dashboard.
 
-![Dashboard](images/dashboard.png)
 
 ## Features
 
